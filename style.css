@@ -1,0 +1,609 @@
+/* =========================================================
+   1. THEME VARIABLES
+   Change these to re-theme the whole site for a new client.
+   ========================================================= */
+:root {
+  /* Colours */
+  --color-bg: #fff8ee;          /* cream page background */
+  --color-bg-alt: #f6ead8;      /* slightly darker cream for alternate sections */
+  --color-surface: #ffffff;     /* cards */
+  --color-text: #3b2a1e;        /* dark brown text */
+  --color-text-muted: #6b5544;  /* secondary text (still passes contrast on cream) */
+  --color-accent: #3f7d4e;      /* pandan green: buttons, highlights */
+  --color-accent-dark: #2f5f3b; /* hover state */
+  --color-accent-soft: #e3efe3; /* light green tint */
+  --color-brown: #8b5a3c;       /* secondary accent */
+  --color-focus: #d97706;       /* focus outline (amber, very visible) */
+
+  /* Fonts */
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Shape & depth */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 16px rgba(59, 42, 30, 0.08);
+  --shadow-hover: 0 10px 28px rgba(59, 42, 30, 0.15);
+
+  /* Layout */
+  --container-width: 1160px;
+  --header-height: 68px;
+  --transition: 0.25s ease;
+}
+
+/* =========================================================
+   2. RESET & BASE STYLES
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;                       /* smooth scrolling to sections */
+  scroll-padding-top: var(--header-height);      /* stops sticky header covering section titles */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: var(--color-bg-alt); /* placeholder colour while images load */
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm);
+}
+
+h1 { font-size: clamp(2.4rem, 7vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 var(--space-sm); }
+
+a { color: var(--color-accent); }
+
+/* Visible focus state for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* =========================================================
+   3. REUSABLE LAYOUT & UTILITIES
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section {
+  padding: var(--space-xl) 0;
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto var(--space-lg);
+}
+
+.section-header p { color: var(--color-text-muted); }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-brown);
+  margin-bottom: var(--space-xs);
+}
+
+.center { text-align: center; margin-top: var(--space-lg); }
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: var(--space-sm);
+  top: -100px;
+  background: var(--color-text);
+  color: #fff;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  z-index: 200;
+}
+.skip-link:focus { top: var(--space-sm); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: inherit;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+.btn-outline:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   4. HEADER & NAVIGATION (mobile first)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 248, 238, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 0 rgba(59, 42, 30, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  position: relative;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.logo span { color: var(--color-accent); }
+
+/* Hamburger button (3 bars) */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-toggle-bar {
+  height: 3px;
+  width: 100%;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+/* Turn bars into an "X" when menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Mobile menu: hidden by default, shown when script.js adds .is-open */
+.nav-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  list-style: none;
+  background: var(--color-bg);
+  box-shadow: var(--shadow);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.nav-links.is-open { display: block; }
+
+.nav-links a {
+  display: block;
+  padding: 0.75rem 0;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.nav-links a:hover { color: var(--color-accent); }
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero {
+  padding: var(--space-lg) 0 var(--space-xl);
+}
+
+.hero-inner {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero-tagline {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-brown);
+}
+
+.hero-sub { color: var(--color-text-muted); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.hero-image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* =========================================================
+   6. MENU (product cards)
+   ========================================================= */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* 1 column on mobile */
+  gap: var(--space-md);
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-body p { color: var(--color-text-muted); }
+
+.price {
+  margin-top: auto;               /* pushes price to the bottom so cards line up */
+  margin-bottom: 0;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-accent) !important;
+}
+.price span {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   7. ABOUT
+   ========================================================= */
+.about-grid {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.about-image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* =========================================================
+   8. HOW TO ORDER (steps)
+   ========================================================= */
+.steps {
+  display: grid;
+  gap: var(--space-md);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.step-card p { color: var(--color-text-muted); margin: 0; }
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--space-sm);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   9. REVIEWS
+   ========================================================= */
+.demo-note {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-style: italic;
+  background: var(--color-surface);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.reviews-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.review-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  box-shadow: var(--shadow);
+}
+
+.stars {
+  color: #b7791f;            /* golden stars */
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+.review-card blockquote {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.05rem;
+}
+
+.reviewer {
+  font-weight: 600;
+  color: var(--color-brown);
+  margin: 0;
+}
+
+/* =========================================================
+   10. CONTACT
+   ========================================================= */
+.contact-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem var(--space-md);
+  margin: 0 0 var(--space-sm);
+}
+.hours dt { font-weight: 600; }
+.hours dd { margin: 0; }
+
+.contact-info h3:not(:first-child) { margin-top: var(--space-md); }
+
+.text-link { font-weight: 600; }
+
+.map-wrap {
+  margin-top: var(--space-md);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 3;
+}
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact-form {
+  background: var(--color-surface);
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  font: inherit;
+  padding: 0.75rem;
+  margin-bottom: var(--space-sm);
+  border: 1.5px solid #cdb9a4;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.contact-form .btn { align-self: flex-start; }
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+.site-footer {
+  background: var(--color-text);
+  color: #f3e6d6;
+  padding: var(--space-lg) 0 calc(var(--space-lg) + 60px); /* extra bottom space so the floating button doesn't cover text */
+  font-size: 0.95rem;
+}
+
+.footer-inner {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.logo-footer { color: #fff; margin-bottom: 0.25rem; }
+.logo-footer span { color: #9fd3a8; }
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+}
+
+.site-footer a { color: #f3e6d6; }
+.site-footer a:hover { color: #9fd3a8; }
+
+.credit { margin: 0; opacity: 0.85; }
+
+/* =========================================================
+   12. FLOATING WHATSAPP BUTTON
+   ========================================================= */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #1f8f4e;   /* WhatsApp-style green with good contrast for the white icon */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-hover);
+  transition: transform var(--transition);
+}
+.whatsapp-float:hover { transform: scale(1.08); }
+
+/* =========================================================
+   13. TABLET (768px and up)
+   ========================================================= */
+@media (min-width: 768px) {
+  /* Hide hamburger, show nav links inline */
+  .nav-toggle { display: none; }
+
+  .nav-links {
+    display: flex;
+    position: static;
+    gap: var(--space-md);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .nav-links a { padding: 0.25rem 0; }
+
+  .menu-grid    { grid-template-columns: repeat(2, 1fr); }
+  .steps        { grid-template-columns: repeat(3, 1fr); }
+  .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid   { grid-template-columns: 1fr 1fr; }
+
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+/* =========================================================
+   14. DESKTOP (1024px and up)
+   ========================================================= */
+@media (min-width: 1024px) {
+  .section { padding: 6rem 0; }
+
+  .hero { padding: var(--space-xl) 0 6rem; }
+  .hero-inner { grid-template-columns: 1.1fr 1fr; }
+
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .about-grid { gap: var(--space-xl); }
+}
+/* Demo banner: delete for real client sites */
+.demo-banner {
+  background: var(--color-text);
+  color: var(--color-bg);
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 0.4rem var(--space-sm);
+}

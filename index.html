@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kak Ros Bakes | Homemade Kuih, Cakes & Cookies in Tampines</title>
+  <meta name="description" content="Homemade kuih, cakes and cookies baked fresh to order in Tampines, Singapore. Order easily on WhatsApp.">
+
+  <!-- Google Font for headings (Fraunces = friendly serif). Body text uses the system sans-serif stack, so it loads instantly. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Skip link: lets keyboard users jump past the nav (accessibility) -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Demo banner: delete this block for real client sites -->
+  <div class="demo-banner">
+  Demo website by mantapsites · Kak Ros Bakes is a fictional business
+  </div>
+
+  <!-- ========== HEADER / NAV ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">Kak Ros <span>Bakes</span></a>
+
+      <!-- Hamburger button: only visible on mobile. aria-expanded is updated by script.js -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#order">How to Order</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Home-based bakery · Singapore</p>
+          <h1>Kak Ros Bakes</h1>
+          <p class="hero-tagline">Homemade kuih, cakes &amp; cookies, baked fresh in Tampines</p>
+          <p class="hero-sub">Everything is made to order in small batches, so you always get it fresh.</p>
+          <div class="hero-actions">
+            <!-- WHATSAPP LINK: change 6500000000 to the real number (country code 65 + 8-digit number, no + or spaces) -->
+            <a class="btn btn-primary" href="https://wa.me/6500000000?text=Hi%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+            <a class="btn btn-outline" href="#menu">See the Menu</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <!-- The hero image is above the fold, so it is NOT lazy-loaded -->
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900&q=80&auto=format&fit=crop"
+               alt="A spread of freshly baked pastries on a wooden table"
+               width="900" height="675" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MENU ========== -->
+    <section class="section" id="menu">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Our Bakes</p>
+          <h2>The Menu</h2>
+          <p>Local favourites and classic treats, made with love and real ingredients.</p>
+        </header>
+
+        <!-- Product grid: 1 column on mobile, 2 on tablet, 3 on desktop (see .menu-grid in CSS) -->
+        <div class="menu-grid">
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&auto=format&fit=crop"
+                 alt="Light and fluffy pandan chiffon cake" width="600" height="450" loading="lazy">
+            <div class="card-body">
+              <h3>Pandan Chiffon Cake</h3>
+              <p>Light and airy, fragrant with fresh pandan juice and coconut milk.</p>
+              <p class="price">S$22 <span>/ whole cake</span></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80&auto=format&fit=crop"
+                 alt="Slices of colourful layered kuih lapis" width="600" height="450" loading="lazy">
+            <div class="card-body">
+              <h3>Kuih Lapis</h3>
+              <p>Soft, chewy rainbow layers you can peel apart one by one.</p>
+              <p class="price">S$15 <span>/ box of 12</span></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80&auto=format&fit=crop"
+                 alt="Golden buttery pineapple tarts" width="600" height="450" loading="lazy">
+            <div class="card-body">
+              <h3>Pineapple Tarts</h3>
+              <p>Melt-in-the-mouth buttery pastry with homemade pineapple jam.</p>
+              <p class="price">S$28 <span>/ jar of 40</span></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=80&auto=format&fit=crop"
+                 alt="Basque burnt cheesecake with a caramelised top" width="600" height="450" loading="lazy">
+            <div class="card-body">
+              <h3>Burnt Cheesecake</h3>
+              <p>Caramelised outside, creamy and gooey in the middle.</p>
+              <p class="price">S$38 <span>/ 6-inch</span></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=600&q=80&auto=format&fit=crop"
+                 alt="Green ondeh-ondeh balls rolled in grated coconut" width="600" height="450" loading="lazy">
+            <div class="card-body">
+              <h3>Ondeh-Ondeh</h3>
+              <p>Pandan glutinous rice balls bursting with gula melaka.</p>
+              <p class="price">S$12 <span>/ box of 15</span></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80&auto=format&fit=crop"
+                 alt="Stack of chocolate chip cookies" width="600" height="450" loading="lazy">
+            <div class="card-body">
+              <h3>Chocolate Chip Cookies</h3>
+              <p>Crispy edges, chewy centres, loaded with chocolate chunks.</p>
+              <p class="price">S$18 <span>/ box of 12</span></p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80&auto=format&fit=crop"
+               alt="Hands preparing dough in a warm home kitchen" width="800" height="600" loading="lazy">
+        </div>
+        <div class="about-text">
+          <p class="eyebrow">Our Story</p>
+          <h2>Baked with love, from Kak Ros's kitchen</h2>
+          <p>Kak Ros grew up watching her mother make kuih for every Hari Raya, family gathering and kenduri. Years later, friends and neighbours kept asking for her pandan chiffon, so she started baking for them from her flat in Tampines.</p>
+          <p>Today, every order is still made by hand in small batches, using recipes passed down through the family and no shortcuts. If you'd serve it to your own family, she's happy to bake it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HOW TO ORDER ========== -->
+    <section class="section" id="order">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Simple &amp; Easy</p>
+          <h2>How to Order</h2>
+          <p>Please order <strong>at least 3 days in advance</strong> so everything is baked fresh for you.</p>
+        </header>
+
+        <!-- An ordered list (ol) because the steps happen in sequence -->
+        <ol class="steps">
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Choose your bakes</h3>
+            <p>Browse the menu and pick your favourites and quantities.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>WhatsApp us your order</h3>
+            <p>Send your order and preferred date. We'll confirm and share payment details.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Self-collect or delivery</h3>
+            <p>Collect from Tampines, or get it delivered to your door (fee applies).</p>
+          </li>
+        </ol>
+
+        <div class="center">
+          <a class="btn btn-primary" href="https://wa.me/6500000000?text=Hi%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Start Your Order</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== REVIEWS ========== -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Kind Words</p>
+          <h2>What Customers Say</h2>
+          <p class="demo-note">Sample reviews for demo purposes.</p>
+        </header>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>“The pandan chiffon was so soft and fragrant. My whole family finished it in one sitting!”</blockquote>
+            <p class="reviewer">— Sample Customer A</p>
+          </article>
+          <article class="review-card">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>“Ordered pineapple tarts for Raya. Buttery, not too sweet, and beautifully packed.”</blockquote>
+            <p class="reviewer">— Sample Customer B</p>
+          </article>
+          <article class="review-card">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>“Easy ordering on WhatsApp and the burnt cheesecake was perfect for my mum's birthday.”</blockquote>
+            <p class="reviewer">— Sample Customer C</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Get in Touch</p>
+          <h2>Contact &amp; Collection</h2>
+        </header>
+
+        <div class="contact-grid">
+          <!-- Hours + social -->
+          <div class="contact-info">
+            <h3>Collection Hours</h3>
+            <dl class="hours">
+              <dt>Tue – Fri</dt><dd>2pm – 7pm</dd>
+              <dt>Sat – Sun</dt><dd>10am – 5pm</dd>
+              <dt>Monday</dt><dd>Closed</dd>
+            </dl>
+            <p>Self-collection from Tampines (exact address shared after order confirmation).</p>
+
+            <h3>Follow Us</h3>
+            <!-- INSTAGRAM: replace the URL with the client's Instagram profile -->
+            <p><a class="text-link" href="" target="_blank" rel="noopener">@kakrosbakes on Instagram</a></p>
+
+            <!-- GOOGLE MAP: change "Tampines,Singapore" in the src to the client's area or postal code -->
+            <div class="map-wrap">
+              <iframe
+                src="https://www.google.com/maps?q=Tampines,Singapore&output=embed"
+                title="Map showing Tampines, Singapore"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+
+          <!-- Contact form
+               HOW TO SET UP FORMSPREE:
+               1. Sign up free at https://formspree.io
+               2. Create a new form and copy its ID (looks like "xyzabcd")
+               3. Replace YOUR_FORM_ID in the action URL below with that ID -->
+          <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <h3>Send a Message</h3>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo logo-footer">Kak Ros <span>Bakes</span></p>
+        <!-- Update the year each year (or for each new client) -->
+        <p>&copy; 2026 Kak Ros Bakes. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#order">How to Order</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- Your credit: swap in your name and portfolio link -->
+      <!-- Demo notice: remove this when building a real client site -->
+<p class="credit">
+  Website by <a href="https://mantapsites.github.io" target="_blank" rel="noopener">mantapsites</a><br>
+  <small>Demo site: Kak Ros Bakes is a fictional business.</small>
+</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button (shows on all screen sizes). Change the number here too. -->
+  <a class="whatsapp-float" href="https://wa.me/6500000000?text=Hi%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M12 2C6.48 2 2 6.03 2 11c0 2.62 1.25 4.98 3.25 6.62L4.5 22l4.3-2.2c1 .27 2.08.42 3.2.42 5.52 0 10-4.03 10-9S17.52 2 12 2zm-4 10.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
